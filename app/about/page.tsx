@@ -164,7 +164,7 @@ export default function AboutPage() {
               </p>
               <p className="mt-1 text-[12px] text-[var(--color-brand-muted)]">
                 Built in Ogun and Lagos. Serving farmers from the Sahel
-                to the Guinea coast. Formerly Farmspeak Technology —{' '}
+                to the Guinea coast. Formerly Farmspeak Technology.{' '}
                 <Link
                   href="/rebrand"
                   className="font-semibold text-[var(--color-brand-primary-deep)] hover:underline"

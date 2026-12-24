@@ -54,7 +54,7 @@ export default async function PricingPage() {
             tier="basic"
             title="Basic"
             eyebrow="For daily record-keeping"
-            summary="Everything a farmer needs to run a cycle without paper — daily logging, breed-standard benchmarks, and a bank-ready PDF at harvest."
+            summary="Everything a farmer needs to run a cycle without paper: daily logging, breed-standard benchmarks, and a bank-ready PDF at harvest."
             features={BASIC_FEATURES}
             prices={basic}
             reachable={reachable}
@@ -89,7 +89,7 @@ export default async function PricingPage() {
                 Only needed if you&apos;re on Premium. Priced per cycle
                 (billed with your token top-up) plus a one-off
                 installation fee that covers site visit + calibration.
-                Prices here are for Nigeria — talk to us for other
+                Prices here are for Nigeria. Talk to us for other
                 markets.
               </p>
             </div>
@@ -167,7 +167,7 @@ export default async function PricingPage() {
             <Link href="/contact" className="font-bold underline">
               talk to us
             </Link>{' '}
-            for a per-bird quote — we&apos;ll get back to you the same day.
+            for a per-bird quote and we&apos;ll get back to you the same day.
           </div>
         </section>
       )}
@@ -193,7 +193,7 @@ export default async function PricingPage() {
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               <RuleCard
                 title="At placement"
-                body="The moment you place a flock, one token per bird is debited. If your wallet runs short, the placement is blocked — top up and try again."
+                body="The moment you place a flock, one token per bird is debited. If your wallet runs short, the placement is blocked. Top up and try again."
               />
               <RuleCard
                 title="Type + tier must match"
@@ -209,7 +209,7 @@ export default async function PricingPage() {
               />
               <RuleCard
                 title="Unused tokens don't expire"
-                body="Buy in bulk if you're planning several cycles. They wait in your wallet until you place a flock — no shelf life."
+                body="Buy in bulk if you're planning several cycles. They wait in your wallet until you place a flock, with no shelf life."
               />
               <RuleCard
                 title="One wallet per farm"
@@ -379,7 +379,7 @@ function fmt(amount: number, currency: string): string {
 }
 
 const BASIC_FEATURES = [
-  'Daily record wizard — feed, water, mortality, vaccines, weight, sales',
+  'Daily record wizard for feed, water, mortality, vaccines, weight and sales',
   'Breed-standard benchmarks (Ross 308, Cobb 500, Hy-Line, Lohmann, ISA)',
   'Cycle report as bank-ready PDF and CSV',
   'Vaccination schedule built from your breed\'s protocol',
@@ -391,7 +391,7 @@ const PREMIUM_FEATURES = [
   'Everything in Basic, plus:',
   'PENKEEP pen climate station streaming to your dashboard 24/7',
   'Age-based temperature comfort verdict per day',
-  'Real-time alerts — feed drop, mortality spike, climate stress',
+  'Real-time alerts for feed drop, mortality spike and climate stress',
   'Cost projection and harvest-day forecast',
   'Peer benchmarking across your own past cycles',
 ] as const;

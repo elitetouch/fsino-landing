@@ -4,6 +4,8 @@ import {
   ArrowRight, Check, ShieldCheck, Sparkles, ChevronRight,
 } from 'lucide-react';
 
+import { FaqJsonLd } from '@/components/seo/json-ld';
+
 /**
  * Shared layout for /products/[vertical] deep-dive pages.
  *
@@ -65,6 +67,27 @@ export function ProductDetailLayout(props: ProductDetailProps) {
 
   return (
     <div>
+      {/*
+        * The FAQs on this page, marked up so they can win the
+        * expandable result.
+        *
+        * All five product pages render an FAQ section and not one of
+        * them was emitting FAQPage. Twenty question-and-answer pairs,
+        * every one of them the long-tail, high-intent phrasing a
+        * farmer actually types ("do I need internet for PENKEEP"),
+        * and they were invisible to rich results and to the AI search
+        * engines that lean hardest on structured data. The home page
+        * had it. The pages that answer the questions did not.
+        *
+        * Emitted here rather than on each page on purpose. The markup
+        * is generated from the same array the section below renders,
+        * so the two cannot drift, and the sixth vertical gets this
+        * without anyone remembering to add it.
+        */}
+      {faq.length > 0 && (
+        <FaqJsonLd items={faq.map((f) => ({ question: f.q, answer: f.a }))} />
+      )}
+
       {/* Breadcrumb */}
       <section className="border-b border-[var(--color-brand-border)]/60 bg-white">
         <div className="mx-auto flex max-w-[1200px] items-center gap-2 px-4 py-3 text-[12px] text-[var(--color-brand-muted)] sm:px-6 lg:px-8">
@@ -308,7 +331,7 @@ export function ProductDetailLayout(props: ProductDetailProps) {
                   Start on {title} today
                 </h2>
                 <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/90">
-                  Pay only for what you use — no subscription, no lock-in.
+                  Pay only for what you use, with no subscription and no lock-in.
                   Add PENKEEP hardware when you&apos;re ready for
                   real-time monitoring.
                 </p>

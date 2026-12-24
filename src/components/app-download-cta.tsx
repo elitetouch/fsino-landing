@@ -38,7 +38,7 @@ export function AppDownloadCTA() {
             </h2>
             <p className="mt-5 max-w-[52ch] text-[15px] leading-relaxed text-white/80">
               Log feed, water, weight and mortality from where you are standing.
-              See it measured against breed standard the same day — not when the
+              See it measured against breed standard the same day, not when the
               birds go to market light and you are working out why.
             </p>
 
@@ -88,7 +88,7 @@ const POINTS = [
     icon: Gauge,
     title: 'Measured, not just stored',
     body:
-      'Every figure sits against Ross 308, Cobb 500, Hy-Line, Lohmann and ISA standards — so "behind" is a number, not a feeling.',
+      'Every figure sits against Ross 308, Cobb 500, Hy-Line, Lohmann and ISA standards, so "behind" is a number, not a feeling.',
   },
   {
     icon: FileCheck2,
