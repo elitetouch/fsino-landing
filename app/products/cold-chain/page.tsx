@@ -4,9 +4,9 @@ import { Snowflake, LineChart } from 'lucide-react';
 import { ProductDetailLayout } from '@/components/product-detail-layout';
 
 export const metadata: Metadata = {
-  title: 'Smart Cold Chain IoT · Temperature Monitoring for Cold Rooms & Reefers',
+  title: 'Smart Cold Chain Monitoring',
   description:
-    'Smart cold chain IoT for cold rooms, reefer trucks and pharma storage across Africa. PENKEEP continuous temperature monitoring, breach alerts, and audit-grade compliance reports for insurance, food safety and pharmaceutical certification.',
+    'Continuous temperature monitoring for cold rooms, reefer trucks and pharma storage. Breach alerts, and compliance reports an auditor accepts.',
   keywords: [
     'smart cold chain IoT',
     'cold room temperature monitoring',

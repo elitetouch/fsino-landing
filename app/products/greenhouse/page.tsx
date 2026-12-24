@@ -4,9 +4,9 @@ import { Cpu, LineChart } from 'lucide-react';
 import { ProductDetailLayout } from '@/components/product-detail-layout';
 
 export const metadata: Metadata = {
-  title: 'Smart Greenhouse IoT · Climate Control for African Growers',
+  title: 'Smart Greenhouse Climate IoT',
   description:
-    'Smart greenhouse IoT for African growers. PENKEEP climate stations monitor temperature, humidity, CO₂ and ventilation across tomato, pepper and leafy-greens houses. FS Manager records every reading for grants, buyers and export compliance.',
+    'PENKEEP climate stations track temperature, humidity and CO₂ across tomato, pepper and leafy-greens houses. Every reading kept for buyers.',
   keywords: [
     'smart greenhouse IoT',
     'greenhouse climate control Africa',

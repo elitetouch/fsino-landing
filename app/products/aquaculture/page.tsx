@@ -4,9 +4,9 @@ import { Fish, LineChart } from 'lucide-react';
 import { ProductDetailLayout } from '@/components/product-detail-layout';
 
 export const metadata: Metadata = {
-  title: 'Smart Aquaculture IoT · Water Quality Monitoring for Fish Farms',
+  title: 'Aquaculture Water Quality IoT',
   description:
-    'Smart aquaculture IoT for catfish ponds and RAS systems across Africa. PENKEEP monitors dissolved oxygen, water temperature and pH continuously. FS Manager records feed cycles, mortality and harvest projections.',
+    'PENKEEP monitors dissolved oxygen, temperature and pH in catfish ponds and RAS systems. FS Manager tracks feed, mortality and harvest.',
   keywords: [
     'smart aquaculture IoT',
     'catfish pond water quality monitoring',

@@ -4,9 +4,9 @@ import { ProductDetailLayout } from '@/components/product-detail-layout';
 import { BreadcrumbJsonLd, ProductJsonLd } from '@/components/seo/json-ld';
 
 export const metadata: Metadata = {
-  title: 'Smart Poultry Farm Management · IoT + AI for Broiler & Layer Farms',
+  title: 'Smart Poultry Farm Management',
   description:
-    'Smart poultry farm management with PENKEEP IoT climate stations and FS Manager AI-powered software. Real-time pen monitoring, Ross 308 / Cobb 500 / Hy-Line benchmarks, feed conversion tracking, mortality alerts, and bank-ready cycle reports. Built for Nigerian broiler, layer and dual-purpose flocks.',
+    'PENKEEP climate stations and FS Manager software for broiler and layer farms. Ross 308 and Cobb 500 benchmarks, and a bank-ready cycle report.',
   keywords: [
     'smart poultry farm management',
     'IoT poultry farming',
