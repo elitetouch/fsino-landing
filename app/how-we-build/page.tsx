@@ -37,19 +37,19 @@ const STAGES = [
   {
     step: "1",
     title: "Board design, development and testing",
-    body: "Every PCB that is designed and developed, gets bench-tested for continuity and power rails, then flashed with the latest PENKEEP firmware based on the farm it will be deployed. Boards that don't pass go back — we don't ship anything we wouldn't install on our own farm.",
+    body: "Every PCB that is designed and developed, gets bench-tested for continuity and power rails, then flashed with the latest PENKEEP firmware based on the farm it will be deployed. Boards that don't pass go back. We don't ship anything we wouldn't install on our own farm.",
     icon: Cpu,
   },
   {
     step: "2",
     title: "Sensor calibration",
-    body: "Temperature, humidity,moisture content sensor Probe, PH probe,  ammonia and CO₂ probes are calibrated against a reference instrument before installation into the enclosure. ±0.5°C on temperature, ±3% RH on humidity — meets HACCP and Aviagen management-guide requirements.",
+    body: "Temperature, humidity,moisture content sensor Probe, PH probe,  ammonia and CO₂ probes are calibrated against a reference instrument before installation into the enclosure. ±0.5°C on temperature and ±3% RH on humidity, which meets HACCP and Aviagen management-guide requirements.",
     icon: Wrench,
   },
   {
     step: "3",
     title: "Enclosure assembly",
-    body: "Boards mount into a poultry-grade splash-resistant enclosure. Cabling routed, strain-relieved and heat-shrunk. Every unit is inspected by a second person before final closure — nobody signs off on their own work.",
+    body: "Boards mount into a poultry-grade splash-resistant enclosure. Cabling routed, strain-relieved and heat-shrunk. Every unit is inspected by a second person before final closure. Nobody signs off on their own work.",
     icon: HandshakeIcon,
   },
   {
@@ -67,7 +67,7 @@ const STAGES = [
   {
     step: "6",
     title: "Continuous feedback",
-    body: "Every reading from every deployed PENKEEP feeds back into how the next batch is tuned. Firmware improvements, sensor placements, enclosure tweaks — the fleet gets better every quarter because we can see how it's actually behaving.",
+    body: "Every reading from every deployed PENKEEP feeds back into how the next batch is tuned. Firmware improvements, sensor placements, enclosure tweaks. The fleet gets better every quarter because we can see how it's actually behaving.",
     icon: Sparkles,
   },
 ];
@@ -75,7 +75,7 @@ const STAGES = [
 const SOURCING = [
   {
     label: "Sensors",
-    body: "DHT22 for temperature/humidity, MQ-137 for ammonia, MG-811 for CO₂ — proven parts with published tolerances, not the cheapest cost-down alternative.",
+    body: "DHT22 for temperature and humidity, MQ-137 for ammonia, MG-811 for CO₂. Proven parts with published tolerances, not the cheapest cost-down alternative.",
   },
   {
     label: "MCU",
@@ -83,11 +83,11 @@ const SOURCING = [
   },
   {
     label: "Enclosure",
-    body: "IP54-rated polycarbonate housing — dust-tight, splash-resistant. Rated for pen conditions where wash-down and ammonia are daily.",
+    body: "IP54-rated polycarbonate housing, dust-tight and splash-resistant. Rated for pen conditions where wash-down and ammonia are daily.",
   },
   {
     label: "Battery",
-    body: "LiFePO₄ pack for battery backup — safer chemistry than Li-ion, longer cycle life, no thermal-runaway risk in a hot pen.",
+    body: "LiFePO₄ pack for battery backup. Safer chemistry than Li-ion, longer cycle life, and no thermal-runaway risk in a hot pen.",
   },
 ];
 
@@ -206,7 +206,7 @@ export default function HowWeBuildPage() {
               <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-brand-fg-soft)]">
                 A PENKEEP has to work for years in a hot, humid, ammonia-heavy
                 pen or a sun-drenched greenhouse. The parts we pick reflect that
-                operating environment — not the cheapest catalog listing.
+                operating environment, not the cheapest catalog listing.
               </p>
               <div className="mt-6 space-y-3">
                 {SOURCING.map((item) => (
@@ -311,7 +311,7 @@ export default function HowWeBuildPage() {
                 <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/90">
                   Farmer visiting Lagos or Ogun? Come see the workshop. Investor
                   or grant funder doing diligence? We&apos;ll walk you through
-                  end-to-end on a call. Either way — this isn&apos;t a slide
+                  end-to-end on a call. Either way, this isn&apos;t a slide
                   deck.
                 </p>
               </div>

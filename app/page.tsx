@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   // Innovation", which would read as a duplicate brand mention.
   title: {
     absolute:
-      'Farm Support Innovation — Smart Farm IoT & AI | Poultry, Greenhouse, Irrigation, Cold Chain, Aquaculture',
+      'Farm Support Innovation: Smart Farm IoT for Africa',
   },
   description:
     'Smart farm IoT and AI-powered management for African farms. PENKEEP climate stations and FS Manager software for smart poultry farm management, greenhouse climate control, smart irrigation, cold chain monitoring and aquaculture. Nigeria-built, priced for smallholders. Formerly Farmspeak Technology.',
@@ -82,7 +82,7 @@ const VERTICALS = [
     title: 'Poultry farms',
     tagline: 'Where we started; still where most of our farmers are.',
     body:
-      'PENKEEP climate stations paired with FS Manager records. Broilers, layers, dual-purpose — daily logging, breed-standard benchmarks, bank-ready reports.',
+      'PENKEEP climate stations paired with FS Manager records. Broilers, layers and dual-purpose, with daily logging, breed-standard benchmarks and bank-ready reports.',
   },
   {
     id: 'greenhouse',
@@ -138,13 +138,13 @@ export default function HomePage() {
               <span className="text-[var(--color-brand-primary)]">African farmers</span>.
             </h1>
             <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-[var(--color-brand-fg-soft)] sm:text-[17px]">
-              Poultry, greenhouse, smart irrigation, cold chain and aquaculture — one
-              hardware + software platform, priced for the smallholders and
+              Poultry, greenhouse, smart irrigation, cold chain and aquaculture.
+              One hardware and software platform, priced for the smallholders and
               mid-scale farms that feed the continent, not just the industrial 1%.
             </p>
             {/* Install sits beside the sign-up at equal weight. Most of
                 this audience arrives on a phone, where the app is the
-                better product and the shorter path — and an install is
+                better product and the shorter path, and an install is
                 a far stickier conversion than a browser session. */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <PlayStoreBadge />
@@ -152,7 +152,7 @@ export default function HomePage() {
                 href={`${tenantUrl}/register`}
                 className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-brand-primary)] px-6 py-3.5 text-[15px] font-bold text-white transition-colors hover:bg-[var(--color-brand-primary-deep)]"
               >
-                Get started — free to try <ArrowRight className="h-4 w-4" />
+                Get started, free to try <ArrowRight className="h-4 w-4" />
               </a>
               <Link
                 href="/products"
@@ -178,7 +178,7 @@ export default function HomePage() {
           <div className="relative mx-auto w-full max-w-[420px] lg:max-w-none">
             <Image
               src="/mobilescreen.png"
-              alt="FS Manager on a mobile phone alongside a PENKEEP climate station — dashboard with feed, mortality and weight cards"
+              alt="FS Manager on a mobile phone alongside a PENKEEP climate station, showing a dashboard with feed, mortality and weight cards"
               width={1296}
               height={1182}
               priority
@@ -206,7 +206,7 @@ export default function HomePage() {
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-brand-fg-soft)]">
               PENKEEP hardware and FS Manager software adapt to what
-              you grow. Same login, same team, same subscription — the
+              you grow. Same login, same team, same subscription. Only the
               specifics change per vertical.
             </p>
           </div>
@@ -247,7 +247,7 @@ export default function HomePage() {
               icon={Cpu}
               tag="Hardware"
               title="PENKEEP"
-              body="Our IoT device sits inside the pen, greenhouse or storage room. Reports temperature, humidity, ammonia and CO₂ every 30 seconds. Controls heaters and fans autonomously. Works over local wifi so it keeps your birds — or your crops — safe even when the internet drops."
+              body="Our IoT device sits inside the pen, greenhouse or storage room. Reports temperature, humidity, ammonia and CO₂ every 30 seconds. Controls heaters and fans autonomously. Works over local wifi, so it keeps your birds, or your crops, safe even when the internet drops."
               image="/smartpenzz.svg"
               imageAlt="PENKEEP pen climate station"
             />
@@ -292,7 +292,7 @@ export default function HomePage() {
               Everything you need to run a cycle
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-brand-fg-soft)]">
-              Feed, water, mortality, weight, vaccines, sales — logged in
+              Feed, water, mortality, weight, vaccines and sales, logged in
               seconds. Reports export as bank-ready PDFs. The dashboard
               adapts to what you grow.
             </p>
@@ -305,7 +305,7 @@ export default function HomePage() {
         <DashboardMarquee
           images={[
             { src: '/DOne.webp', alt: 'Cycle dashboard with feed conversion, mortality and weight cards' },
-            { src: '/DTwo.webp', alt: 'PENKEEP pen climate view — temperature, humidity, ammonia' },
+            { src: '/DTwo.webp', alt: 'PENKEEP pen climate view showing temperature, humidity and ammonia' },
             { src: '/DThree.webp', alt: 'Vaccination schedule with breed-specific protocol' },
             { src: '/DFour.webp', alt: 'Reports with bank-ready PDF export' },
             { src: '/DFive.webp', alt: 'Expenses ledger with per-cycle P&L' },
@@ -337,7 +337,7 @@ export default function HomePage() {
               poster="/penkeep-workshop-poster.jpg"
               tag="In our workshop"
               title="Where every PENKEEP is made"
-              body="Hand-assembled in Ogun. Board bring-up, sensor calibration, firmware flash, packaging — the same three people take every unit end-to-end so nothing ships that we wouldn't install on our own farm."
+              body="Hand-assembled in Ogun. Board bring-up, sensor calibration, firmware flash, packaging. The same three people take every unit end-to-end, so nothing ships that we wouldn't install on our own farm."
             />
             <VideoCard
               src="/penkeep-workshop-2.mp4"
@@ -353,13 +353,13 @@ export default function HomePage() {
               src="/penkeep-installed.jpeg"
               alt="PENKEEP installed inside a working pen"
               label="Live install"
-              caption="A PENKEEP running on the farm — three heater zones, live climate readings streaming to the dashboard."
+              caption="A PENKEEP running on the farm, with three heater zones and live climate readings streaming to the dashboard."
             />
             <PhotoCard
               src="/farm-view.jpeg"
               alt="A field view of a farm we serve"
               label="The farms we serve"
-              caption="From smallholder pens in Ogun to mid-scale operations across the region — the same platform, priced to fit."
+              caption="From smallholder pens in Ogun to mid-scale operations across the region, on the same platform, priced to fit."
             />
           </div>
         </div>

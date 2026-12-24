@@ -331,7 +331,7 @@ export function ProductDetailLayout(props: ProductDetailProps) {
                   Start on {title} today
                 </h2>
                 <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/90">
-                  Pay only for what you use — no subscription, no lock-in.
+                  Pay only for what you use, with no subscription and no lock-in.
                   Add PENKEEP hardware when you&apos;re ready for
                   real-time monitoring.
                 </p>
