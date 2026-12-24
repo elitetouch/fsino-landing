@@ -18,7 +18,7 @@ import {
 export const metadata: Metadata = {
   title: 'Farmspeak is now Farm Support Innovation',
   description:
-    "We've grown from a poultry-only tool into an operating system for African farmers — poultry, greenhouse, smart irrigation, cold chain and aquaculture. Same team, new home.",
+    "We have grown from a poultry-only tool into an operating system for African farmers. Same team, same hardware, five verticals, new name.",
   alternates: { canonical: 'https://www.fsinnovation.net/rebrand' },
   openGraph: {
     title: 'Farmspeak is now Farm Support Innovation',
@@ -124,7 +124,7 @@ export default function RebrandPage() {
           <StaysCard
             icon={Wallet}
             title="Your tokens and subscriptions"
-            body="Wallet balance, active cycles, PENKEEP subscriptions — all preserved."
+            body="Wallet balance, active cycles and PENKEEP subscriptions are all preserved."
           />
         </div>
       </section>
