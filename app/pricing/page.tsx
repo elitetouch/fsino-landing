@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import {
   Bird, Check, Cpu, Sparkles, ShoppingCart, ShieldCheck,
 } from 'lucide-react';
-import { fetchTokenPrices, fetchDeviceOffers, type TokenPrice } from '@/lib/api';
+import { fetchPricing, type TokenPrice } from '@/lib/api';
 
 export const metadata: Metadata = {
   title: 'Pricing',
@@ -21,10 +21,7 @@ export const metadata: Metadata = {
  * unreachable — never a hard-coded number that might be stale.
  */
 export default async function PricingPage() {
-  const [prices, offers] = await Promise.all([
-    fetchTokenPrices(),
-    fetchDeviceOffers(),
-  ]);
+  const { prices, offers, reachable } = await fetchPricing();
   const tenantUrl =
     process.env.NEXT_PUBLIC_TENANT_APP_URL ?? 'https://web.fsinnovation.net';
 
@@ -60,6 +57,7 @@ export default async function PricingPage() {
             summary="Everything a farmer needs to run a cycle without paper: daily logging, breed-standard benchmarks, and a bank-ready PDF at harvest."
             features={BASIC_FEATURES}
             prices={basic}
+            reachable={reachable}
             tenantUrl={tenantUrl}
           />
           <PlanCard
@@ -69,6 +67,7 @@ export default async function PricingPage() {
             summary="Everything Basic includes, plus the PENKEEP device streaming pen climate 24/7 into breed-standard verdicts, alerts, and cost / harvest projections."
             features={PREMIUM_FEATURES}
             prices={premium}
+            reachable={reachable}
             tenantUrl={tenantUrl}
             highlighted
           />
@@ -231,6 +230,7 @@ function PlanCard({
   summary,
   features,
   prices,
+  reachable,
   tenantUrl,
   highlighted,
 }: {
@@ -240,6 +240,7 @@ function PlanCard({
   summary: string;
   features: readonly string[];
   prices: TokenPrice[];
+  reachable: boolean;
   tenantUrl: string;
   highlighted?: boolean;
 }) {
@@ -286,8 +287,23 @@ function PlanCard({
 
         <div className="mt-5 space-y-2">
           {prices.length === 0 ? (
+            /*
+             * Two different silences, two different sentences.
+             *
+             * This card used to say "Live pricing unavailable, talk
+             * to support for a quote" whenever the list was empty,
+             * which was every visit, because the endpoint it called
+             * needed a login. A visitor reading that concludes the
+             * price is something we would rather not put in writing.
+             *
+             * Unreachable is our problem and should read like it.
+             * Nothing configured is a genuinely different fact and
+             * only happens before a tier goes on sale.
+             */
             <div className="rounded-lg border border-dashed border-[var(--color-brand-border)] p-3 text-[12.5px] text-[var(--color-brand-muted)]">
-              Live pricing unavailable. Talk to support for a quote.
+              {reachable
+                ? 'Not on sale yet. Talk to us and we will tell you when it is.'
+                : 'We could not load live prices just now. Refresh in a moment, or ask us and we will quote you today.'}
             </div>
           ) : (
             prices.map((p) => <PriceRow key={`${p.tokenType}-${p.tier}`} price={p} />)
