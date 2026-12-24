@@ -7,7 +7,7 @@ import {
 export const metadata: Metadata = {
   title: 'Products',
   description:
-    'PENKEEP hardware and FS Manager software for five verticals — poultry, greenhouse, smart irrigation, cold chain and aquaculture.',
+    'PENKEEP hardware and FS Manager software for five verticals: poultry, greenhouse, smart irrigation, cold chain and aquaculture.',
 };
 
 /**
@@ -27,14 +27,14 @@ const VERTICALS = [
     title: 'Poultry farms',
     subtitle: 'Broilers, layers, and dual-purpose flocks.',
     intro:
-      'This is where we started. Everything below has been running on real farms for years — daily record wizard, vaccination scheduler, breed-standard benchmarks (Ross 308, Cobb 500, Hy-Line Brown, Lohmann, ISA), bank-ready cycle reports.',
+      'This is where we started. Everything below has been running on real farms for years: the daily record wizard, vaccination scheduler, breed-standard benchmarks (Ross 308, Cobb 500, Hy-Line Brown, Lohmann, ISA), bank-ready cycle reports.',
     features: [
-      'Daily record wizard — feed, water, mortality, vaccines, weight, sales',
+      'Daily record wizard for feed, water, mortality, vaccines, weight and sales',
       'Breed-standard benchmarks graded to the exact age of your birds',
       'Vaccination scheduler with automatic protocol matching',
       'Cycle report exported as bank-ready PDF and CSV',
       'PENKEEP climate station for pen temperature, humidity, ammonia, CO₂',
-      'Real-time alerts — feed drop, mortality spike, climate stress',
+      'Real-time alerts for feed drop, mortality spike and climate stress',
     ],
   },
   {

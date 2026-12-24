@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://www.fsinnovation.net/products/greenhouse' },
   openGraph: {
-    title: 'Smart Greenhouse IoT — Climate Control for African Growers',
+    title: 'Smart Greenhouse IoT: Climate Control for African Growers',
     description:
       'PENKEEP IoT climate stations + FS Manager records for tomato, pepper and leafy-greens houses. Temperature, humidity, CO₂ and ventilation from one panel.',
     url: 'https://www.fsinnovation.net/products/greenhouse',
@@ -66,7 +66,7 @@ export default function GreenhousePage() {
       features={[
         {
           title: 'Zoned climate control',
-          body: 'Run one PENKEEP per tunnel — or multiple per tunnel for zoned control on longer houses. Fans switch by zone, not by whole-house average.',
+          body: 'Run one PENKEEP per tunnel, or several per tunnel for zoned control on longer houses. Fans switch by zone, not by whole-house average.',
         },
         {
           title: 'Real-time heat / humidity alerts',
@@ -115,11 +115,11 @@ export default function GreenhousePage() {
       faq={[
         {
           q: 'Which crops does the greenhouse setup cover?',
-          a: 'The hardware and software are crop-agnostic — tomatoes, peppers, cucumbers, leafy greens and strawberries are all supported by the current comfort-band presets. Contact us if you\'re growing something we haven\'t seeded yet and we\'ll add the presets.',
+          a: 'The hardware and software are crop-agnostic. Tomatoes, peppers, cucumbers, leafy greens and strawberries are all supported by the current comfort-band presets. Contact us if you\'re growing something we haven\'t seeded yet and we\'ll add the presets.',
         },
         {
           q: 'Do I need one PENKEEP per tunnel or can one cover several?',
-          a: 'One per tunnel is the minimum for reliable readings — greenhouse microclimates vary too much across a shade net or between tunnels to share sensors. Long tunnels (30m+) benefit from two or three PENKEEPs for zoned fan control.',
+          a: 'One per tunnel is the minimum for reliable readings, because greenhouse microclimates vary too much across a shade net or between tunnels to share sensors. Long tunnels (30m+) benefit from two or three PENKEEPs for zoned fan control.',
         },
         {
           q: 'Can PENKEEP switch my existing fans and foggers?',
@@ -127,7 +127,7 @@ export default function GreenhousePage() {
         },
         {
           q: 'What happens if power drops?',
-          a: 'PENKEEP has a small battery that keeps sensor readings streaming for a few hours during a brief outage. It doesn\'t run the fans — those need mains — but you get an "offline" alert the moment power dies so you can react.',
+          a: 'PENKEEP has a small battery that keeps sensor readings streaming for a few hours during a brief outage. It doesn\'t run the fans, which need mains, but you get an "offline" alert the moment power dies so you can react.',
         },
       ]}
     />

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://www.fsinnovation.net/products/aquaculture' },
   openGraph: {
-    title: 'Smart Aquaculture IoT — Water Quality for African Fish Farms',
+    title: 'Smart Aquaculture IoT: Water Quality for African Fish Farms',
     description:
       'PENKEEP water quality monitoring for catfish ponds and RAS. FS Manager records feed cycles, mortality and harvest projections.',
     url: 'https://www.fsinnovation.net/products/aquaculture',
@@ -50,7 +50,7 @@ export default function AquaculturePage() {
       eyebrow="For catfish ponds + RAS systems"
       title="Aquaculture"
       tagline="Catch problems in the pond before they cost you a harvest."
-      intro="Catfish die fast when water goes bad. PENKEEP watches dissolved oxygen, temperature, pH and ammonia around the clock, alerts you at the first drift, and controls aerators automatically. FS Manager logs feedings, mortalities and sales so you know per-pond FCR and margin at harvest — not just at your buyer\'s scale."
+      intro="Catfish die fast when water goes bad. PENKEEP watches dissolved oxygen, temperature, pH and ammonia around the clock, alerts you at the first drift, and controls aerators automatically. FS Manager logs feedings, mortalities and sales so you know per-pond FCR and margin at harvest, not just at your buyer\'s scale."
       heroImage="/irrigation-hero.png"
       heroImageAlt="PENKEEP station with solar panel and Patented badge, alongside FS Manager pond water-quality reports on mobile, desktop and tablet"
       hardware={{
@@ -69,7 +69,7 @@ export default function AquaculturePage() {
         },
         {
           title: 'Per-pond FCR at harvest',
-          body: 'Log stocking count, daily feed, and final harvest weight. FS Manager rolls up FCR against real numbers — not the feed-bag ratio your buyer estimates.',
+          body: 'Log stocking count, daily feed, and final harvest weight. FS Manager rolls up FCR against real numbers, not the feed-bag ratio your buyer estimates.',
         },
         {
           title: 'Water-quality timeline alongside mortality',
@@ -85,7 +85,7 @@ export default function AquaculturePage() {
         },
         {
           title: 'Harvest-ready pond report',
-          body: 'A per-pond PDF showing stocking, feed, mortality, water quality and harvest — the exact evidence a fingerling supplier or buyer needs to see.',
+          body: 'A per-pond PDF showing stocking, feed, mortality, water quality and harvest. The exact evidence a fingerling supplier or buyer needs to see.',
         },
       ]}
       howItWorks={[
@@ -114,7 +114,7 @@ export default function AquaculturePage() {
       faq={[
         {
           q: 'Which species does the aquaculture setup cover?',
-          a: 'Catfish (Clarias) is the primary vertical — presets for DO, pH, ammonia and temperature are seeded. Tilapia is supported with its own water-quality band. Giant African snail farming (heliciculture) has a humidity + temperature preset. Contact us for anything else and we\'ll seed the presets.',
+          a: 'Catfish (Clarias) is the primary vertical, with presets for DO, pH, ammonia and temperature already seeded. Tilapia is supported with its own water-quality band. Giant African snail farming (heliciculture) has a humidity + temperature preset. Contact us for anything else and we\'ll seed the presets.',
         },
         {
           q: 'How many probes do I need per pond?',
@@ -126,7 +126,7 @@ export default function AquaculturePage() {
         },
         {
           q: 'What if I lose internet at the pond?',
-          a: 'PENKEEP runs the aeration schedule autonomously over local wifi — no internet needed to keep the fish alive. You lose real-time alerts during the outage but the water stays oxygenated. Readings sync when the connection returns.',
+          a: 'PENKEEP runs the aeration schedule autonomously over local wifi, so no internet is needed to keep the fish alive. You lose real-time alerts during the outage but the water stays oxygenated. Readings sync when the connection returns.',
         },
       ]}
     />

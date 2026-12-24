@@ -51,7 +51,7 @@ export function OrganizationJsonLd() {
         url: SITE_URL,
         logo: LOGO_URL,
         description:
-          'Smart farm IoT hardware and AI-powered farm management software for African farms — poultry, greenhouse, smart irrigation, cold chain and aquaculture.',
+          'Smart farm IoT hardware and AI-powered farm management software for African farms: poultry, greenhouse, smart irrigation, cold chain and aquaculture.',
         foundingDate: '2020',
         founders: [{ '@type': 'Person', name: 'Farm Support Innovation founders' }],
         address: {

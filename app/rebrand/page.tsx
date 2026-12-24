@@ -127,7 +127,7 @@ export default function RebrandPage() {
           <StaysCard
             icon={Wallet}
             title="Your tokens and subscriptions"
-            body="Wallet balance, active cycles, PENKEEP subscriptions — all preserved."
+            body="Wallet balance, active cycles and PENKEEP subscriptions are all preserved."
           />
         </div>
       </section>
