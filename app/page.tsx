@@ -5,6 +5,8 @@ import {
   Bird, Leaf, Droplet, Snowflake, Fish,
   Cpu, LineChart, ShieldCheck, ArrowRight, Sparkles,
 } from 'lucide-react';
+
+import { QuickRecordDemo } from '@/components/quick-record-demo';
 import { FaqJsonLd } from '@/components/seo/json-ld';
 import { PlayStoreBadge } from '@/components/play-store-badge';
 
@@ -282,6 +284,16 @@ export default function HomePage() {
       </section>
 
       {/* ─────────────────────────── DASHBOARD PREVIEW ─────────────────────────── */}
+      {/*
+        * The reader, running, above the fold-and-a-half.
+        *
+        * The page spends its first two screens asserting that one
+        * sentence becomes a day's records. This is where a visitor
+        * can check that, in their own words, before being asked for
+        * anything.
+        */}
+      <QuickRecordDemo vertical="poultry" />
+
       <section className="border-t border-[var(--color-brand-border)] bg-white">
         <div className="mx-auto max-w-[1200px] px-4 pt-16 sm:px-6 sm:pt-20 lg:px-8">
           <div className="max-w-2xl">

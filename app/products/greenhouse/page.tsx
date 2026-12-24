@@ -48,6 +48,7 @@ export default function GreenhousePage() {
         ]}
       />
     <ProductDetailLayout
+      vertical="greenhouse"
       eyebrow="For greenhouses"
       title="Greenhouses"
       tagline="A hot afternoon doesn't have to cost you a harvest."

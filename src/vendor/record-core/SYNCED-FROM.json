@@ -1,0 +1,18 @@
+{
+  "_comment": "Written by scripts/sync-record-core.mjs. Do not edit by hand, and do not edit the .ts files beside it: both are checked by tests/record-core-vendor.test.ts. This file is what makes the live demo’s claim checkable.",
+  "repo": "elitetouch/fsino-use",
+  "path": "src/record-core/src",
+  "ref": "main",
+  "commit": "846e8547145ae8c6dfd2f65f538023267075b50d",
+  "syncedAt": "2026-12-24",
+  "files": {
+    "parse.ts": "b467aa5fca7d72a932470f3c87c576d45c8f943e2aeedfceacd8cc07d48b61ba",
+    "stock-move.ts": "762462c8c72acf14547c6912cf47e40b140d432ac6cc9d78acb6d70ab84c065b",
+    "enabled-kinds.ts": "2951eba3d9b49f774da5f54c0b8fd45919d274a3f38292b9d60e713e1a5112eb",
+    "vocabulary.ts": "36efea976a9382ef214f1ba70a81392fbef0a6d0cafcc2d357ac694b0ac2d231",
+    "stock-vocabulary.ts": "ae6aa007c664aea1cf4d4a168551f416235e0583704ae4411e35f605c6c82d1c",
+    "overlay.ts": "66c7a5058aa015be9ef87f9db469d761045dc6446e1416102f192dd6797dcbde",
+    "protocol.ts": "769bd2a83f843e507cf618677ea2649029f0a5d7901ce16ccc2d5641cc6eaec5",
+    "types.ts": "edf62a4b037f32e71070a05ab294904c345e1a7b24fbfbaeef2d68274cf0ffc3"
+  }
+}

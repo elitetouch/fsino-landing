@@ -48,6 +48,7 @@ export default function ColdChainPage() {
         ]}
       />
     <ProductDetailLayout
+      vertical="cold-chain"
       eyebrow="For cold storage + reefer transport"
       title="Cold chain"
       tagline="Fewer spoiled shipments. Every breach recorded."

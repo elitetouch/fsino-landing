@@ -4,6 +4,9 @@ import {
   ArrowRight, Check, ShieldCheck, Sparkles, ChevronRight,
 } from 'lucide-react';
 
+import { QuickRecordDemo } from '@/components/quick-record-demo';
+import type { DemoVertical } from '@/lib/record-demo';
+
 /**
  * Shared layout for /products/[vertical] deep-dive pages.
  *
@@ -33,6 +36,15 @@ export interface ProductFaq {
 }
 
 export interface ProductDetailProps {
+  /**
+   * Which reader this page demonstrates.
+   *
+   * Required rather than optional, so a sixth vertical cannot be
+   * added without someone deciding what its live demo shows. An
+   * optional prop would have defaulted to poultry and quietly told a
+   * greenhouse grower about birds.
+   */
+  vertical: DemoVertical;
   eyebrow: string;
   title: string;
   tagline: string;
@@ -57,6 +69,7 @@ export interface ProductDetailProps {
 export function ProductDetailLayout(props: ProductDetailProps) {
   const {
     eyebrow, title, tagline, intro, heroImage, heroImageAlt,
+    vertical,
     hardware, software, features, howItWorks, faq, metrics,
   } = props;
 
@@ -192,6 +205,14 @@ export function ProductDetailLayout(props: ProductDetailProps) {
           </div>
         </div>
       </section>
+
+      {/*
+        * The reader, running. Placed here on purpose: the section
+        * above has just told the visitor what the product does, and
+        * this is the first thing on the page that proves it rather
+        * than asserting it.
+        */}
+      <QuickRecordDemo vertical={vertical} />
 
       {/* How it works */}
       <section className="border-t border-[var(--color-brand-border)] bg-white">

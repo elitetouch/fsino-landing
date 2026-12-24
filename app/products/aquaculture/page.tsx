@@ -47,6 +47,7 @@ export default function AquaculturePage() {
         ]}
       />
     <ProductDetailLayout
+      vertical="aquaculture"
       eyebrow="For catfish ponds + RAS systems"
       title="Aquaculture"
       tagline="Catch problems in the pond before they cost you a harvest."
