@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://www.fsinnovation.net/products/cold-chain' },
   openGraph: {
-    title: 'Smart Cold Chain IoT — Temperature Monitoring for Africa',
+    title: 'Smart Cold Chain IoT: Temperature Monitoring for Africa',
     description:
       'PENKEEP continuous temperature monitoring for cold rooms, reefer trucks and pharma storage. Breach alerts + audit-grade compliance reports.',
     url: 'https://www.fsinnovation.net/products/cold-chain',
@@ -52,7 +52,7 @@ export default function ColdChainPage() {
       eyebrow="For cold storage + reefer transport"
       title="Cold chain"
       tagline="Fewer spoiled shipments. Every breach recorded."
-      intro="Post-harvest loss is where African smallholder profit disappears. PENKEEP watches every cold room and reefer truck around the clock, alerts you the moment temperature drifts, and hands you a bank-ready breach report at the end of the month — the exact evidence an insurance claim or a buyer audit needs."
+      intro="Post-harvest loss is where African smallholder profit disappears. PENKEEP watches every cold room and reefer truck around the clock, alerts you the moment temperature drifts, and hands you a bank-ready breach report at the end of the month. The exact evidence an insurance claim or a buyer audit needs."
       heroImage="/products-hero-composite.png"
       heroImageAlt="PENKEEP cold-chain station with solar panel and Patented badge, alongside FS Manager reports on mobile, desktop and tablet"
       hardware={{
@@ -67,7 +67,7 @@ export default function ColdChainPage() {
       features={[
         {
           title: 'Multi-room, multi-truck',
-          body: 'One farm can run several PENKEEP stations — one per cold room and per reefer body. Each has its own safe band and its own alert routing.',
+          body: 'One farm can run several PENKEEP stations, one per cold room and per reefer body. Each has its own safe band and its own alert routing.',
         },
         {
           title: 'Real-time breach alerts',
@@ -120,7 +120,7 @@ export default function ColdChainPage() {
         },
         {
           q: 'Do I need internet at the cold facility?',
-          a: 'For real-time alerts, yes. If you\'re offline, PENKEEP stores every reading locally on onboard flash and syncs when a connection returns — you don\'t lose the breach record, you just lose the real-time alert during the outage.',
+          a: 'For real-time alerts, yes. If you\'re offline, PENKEEP stores every reading locally on onboard flash and syncs when a connection returns. You don\'t lose the breach record, only the real-time alert during the outage.',
         },
         {
           q: 'How accurate is the temperature probe?',

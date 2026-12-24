@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://www.fsinnovation.net/products/irrigation' },
   openGraph: {
-    title: 'Smart Irrigation IoT — Precision Water for African Farms',
+    title: 'Smart Irrigation IoT: Precision Water for African Farms',
     description:
       'PENKEEP soil-moisture sensors + scheduled valves. Water when the crop needs it, not when a clock says to.',
     url: 'https://www.fsinnovation.net/products/irrigation',
@@ -56,7 +56,7 @@ export default function IrrigationPage() {
       heroImageAlt="PENKEEP soil-moisture station with solar panel and Patented badge, alongside FS Manager irrigation reports on mobile, desktop and tablet"
       hardware={{
         device: 'PENKEEP irrigation controller',
-        body: 'Soil-moisture probes buried at 15 cm and 30 cm in the root zone report every 30 seconds. Controller switches solenoid valves at your header. Solar-powered — no mains needed at the field.',
+        body: 'Soil-moisture probes buried at 15 cm and 30 cm in the root zone report every 30 seconds. Controller switches solenoid valves at your header. Solar-powered, so no mains is needed at the field.',
         icon: Droplet,
       }}
       software={{
@@ -119,7 +119,7 @@ export default function IrrigationPage() {
         },
         {
           q: 'Which crops have moisture-band presets?',
-          a: 'Maize, cassava, tomato, pepper, onion, watermelon and soybean today. Presets are stage-aware — the moisture target changes as the crop moves from vegetative to reproductive to bulking. Contact us for anything not on that list and we\'ll seed the presets.',
+          a: 'Maize, cassava, tomato, pepper, onion, watermelon and soybean today. Presets are stage-aware, so the moisture target changes as the crop moves from vegetative to reproductive to bulking. Contact us for anything not on that list and we\'ll seed the presets.',
         },
         {
           q: 'What if my valves are older / different voltage?',

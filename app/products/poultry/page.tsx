@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://www.fsinnovation.net/products/poultry' },
   openGraph: {
-    title: 'Smart Poultry Farm Management — IoT + AI for African Farms',
+    title: 'Smart Poultry Farm Management: IoT and AI for African Farms',
     description:
       'PENKEEP IoT + FS Manager software for broiler, layer and dual-purpose flocks. Ross 308 / Cobb 500 / Hy-Line benchmarks, bank-ready reports.',
     url: 'https://www.fsinnovation.net/products/poultry',
@@ -62,7 +62,7 @@ export default function PoultryPage() {
       heroImageAlt="PENKEEP poultry station with solar panel and Patented badge, alongside FS Manager cycle dashboard on mobile, desktop and tablet"
       hardware={{
         device: 'PENKEEP pen climate station',
-        body: 'Sits inside the pen and reports temperature, humidity, ammonia and CO₂ every 30 seconds. Three heater zones with autonomous switching so a cold night doesn\'t catch you asleep. Works over local wifi — no internet, still safe.',
+        body: 'Sits inside the pen and reports temperature, humidity, ammonia and CO₂ every 30 seconds. Three heater zones with autonomous switching so a cold night doesn\'t catch you asleep. Works over local wifi, so no internet still means safe.',
         icon: Cpu,
       }}
       software={{
@@ -76,7 +76,7 @@ export default function PoultryPage() {
         },
         {
           title: 'Vaccination schedule from your breed\'s protocol',
-          body: 'The moment you place a flock we materialize the full protocol — Marek\'s, Newcastle, Gumboro, boosters — with hatchery day-1 doses pre-completed based on standards.',
+          body: 'The moment you place a flock we materialize the full protocol, covering Marek\'s, Newcastle, Gumboro and boosters, with hatchery day-1 doses pre-completed based on standards.',
         },
         {
           title: 'Real-time alerts for feed drop, mortality spike, climate stress',
@@ -84,7 +84,7 @@ export default function PoultryPage() {
         },
         {
           title: 'Bank-grade cycle reports',
-          body: 'Feed, mortality, FCR, vaccination log, treatment log, cost and margin — all in one PDF a loan officer can read at a glance.',
+          body: 'Feed, mortality, FCR, vaccination log, treatment log, cost and margin, all in one PDF a loan officer can read at a glance.',
         },
         {
           title: 'Void with reason, no hard deletes',
@@ -125,15 +125,15 @@ export default function PoultryPage() {
         },
         {
           q: 'Do I need PENKEEP hardware to use FS Manager for poultry?',
-          a: 'No. Basic runs on record-keeping alone — feed, weight, vaccines, mortality all logged manually. PENKEEP is for farmers who want live climate monitoring and real-time welfare alerts. Add it when you\'re ready.',
+          a: 'No. Basic runs on record-keeping alone, with feed, weight, vaccines and mortality logged manually. PENKEEP is for farmers who want live climate monitoring and real-time welfare alerts. Add it when you\'re ready.',
         },
         {
           q: 'What if I bought older birds instead of day-old chicks?',
-          a: 'The wizard asks for the birds\' actual age at placement (age_when_placed). Every metric — dashboard age, benchmark targets, vaccination scheduling — uses actual bird age, not just days since placement.',
+          a: 'The wizard asks for the birds\' actual age at placement (age_when_placed). Every metric, from dashboard age to benchmark targets to vaccination scheduling, uses actual bird age rather than days since placement.',
         },
         {
           q: 'Can I log records offline?',
-          a: 'The tenant portal is a web app so it needs a connection to write. PENKEEP itself controls heaters and fans autonomously over local wifi without internet — your birds stay safe during outages, records catch up when connection returns.',
+          a: 'The tenant portal is a web app so it needs a connection to write. PENKEEP itself controls heaters and fans autonomously over local wifi without internet. Your birds stay safe during outages, and records catch up when the connection returns.',
         },
       ]}
     />

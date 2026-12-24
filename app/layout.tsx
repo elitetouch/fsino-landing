@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.fsinnovation.net'),
   title: {
     default:
-      'Farm Support Innovation — Smart Farm IoT & AI for African Farms',
+      'Farm Support Innovation: Smart Farm IoT for Africa',
     template: '%s · Farm Support Innovation',
   },
   description:
@@ -98,7 +98,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.fsinnovation.net',
     siteName: 'Farm Support Innovation',
-    title: 'Farm Support Innovation — Smart Farm IoT & AI for African Farms',
+    title: 'Farm Support Innovation: Smart Farm IoT for Africa',
     description:
       'PENKEEP IoT climate stations + FS Manager software for poultry, greenhouse, smart irrigation, cold chain and aquaculture across Africa. Formerly Farmspeak Technology.',
     locale: 'en_NG',
@@ -115,7 +115,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@fsinnovation',
     creator: '@fsinnovation',
-    title: 'Farm Support Innovation — Smart Farm IoT for African Farms',
+    title: 'Farm Support Innovation: Smart Farm IoT for Africa',
     description:
       'IoT climate stations and AI farm management for poultry, greenhouse, smart irrigation, cold chain and aquaculture. Nigeria-built.',
     images: ['/products-hero-composite.png'],
