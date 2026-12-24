@@ -53,6 +53,7 @@ export default function PoultryPage() {
         ]}
       />
     <ProductDetailLayout
+      vertical="poultry"
       eyebrow="For poultry farms"
       title="Poultry"
       tagline="Where we started; still where most of our farmers are."

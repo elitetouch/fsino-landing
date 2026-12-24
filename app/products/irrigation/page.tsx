@@ -47,6 +47,7 @@ export default function IrrigationPage() {
         ]}
       />
     <ProductDetailLayout
+      vertical="irrigation"
       eyebrow="For open-field crops"
       title="Smart irrigation"
       tagline="Water when the crop needs it, not when a clock says to."

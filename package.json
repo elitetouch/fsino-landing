@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "sync:record-core": "node scripts/sync-record-core.mjs"
   },
   "dependencies": {
     "next": "15.1.11",
