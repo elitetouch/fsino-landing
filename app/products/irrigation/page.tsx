@@ -4,9 +4,9 @@ import { Droplet, LineChart } from 'lucide-react';
 import { ProductDetailLayout } from '@/components/product-detail-layout';
 
 export const metadata: Metadata = {
-  title: 'Smart Irrigation IoT · Soil-Moisture Sensors + Scheduled Valves',
+  title: 'Smart Irrigation IoT Sensors',
   description:
-    'Smart irrigation IoT for African farms. PENKEEP soil-moisture sensors and scheduled valves water the crop when it needs it, not when a clock says to. Precision irrigation that cuts water bills without cutting yield.',
+    'PENKEEP soil-moisture sensors and scheduled valves water the crop when it needs it, not when a clock says so. Precision irrigation for Africa.',
   keywords: [
     'smart irrigation IoT',
     'soil moisture sensor Nigeria',

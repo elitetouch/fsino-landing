@@ -34,12 +34,14 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.fsinnovation.net'),
   title: {
-    default:
-      'Farm Support Innovation: Smart Farm IoT for Africa',
+    default: 'Farm Support Innovation: Smart Farm IoT for Africa',
     template: '%s · Farm Support Innovation',
   },
+  // Kept under the ~160 characters a search engine will show. A
+  // description that runs past the cut spends its best line
+  // somewhere nobody reads it.
   description:
-    'Farm Support Innovation (formerly Farmspeak Technology) builds smart farm hardware and software for African farms. IoT climate stations and AI-powered farm management for poultry, greenhouse, smart irrigation, cold chain and aquaculture. Nigeria-built, priced for the smallholder.',
+    'IoT climate stations and farm software for poultry, greenhouse, irrigation, cold chain and aquaculture. Nigeria-built, priced for smallholders.',
   keywords: [
     // Poultry
     'smart poultry farm management',
@@ -100,7 +102,7 @@ export const metadata: Metadata = {
     siteName: 'Farm Support Innovation',
     title: 'Farm Support Innovation: Smart Farm IoT for Africa',
     description:
-      'PENKEEP IoT climate stations + FS Manager software for poultry, greenhouse, smart irrigation, cold chain and aquaculture across Africa. Formerly Farmspeak Technology.',
+      'PENKEEP climate stations and FS Manager software for poultry, greenhouse, irrigation, cold chain and aquaculture across Africa.',
     locale: 'en_NG',
     images: [
       {
@@ -117,7 +119,7 @@ export const metadata: Metadata = {
     creator: '@fsinnovation',
     title: 'Farm Support Innovation: Smart Farm IoT for Africa',
     description:
-      'IoT climate stations and AI farm management for poultry, greenhouse, smart irrigation, cold chain and aquaculture. Nigeria-built.',
+      'IoT climate stations and farm management for poultry, greenhouse, irrigation, cold chain and aquaculture. Nigeria-built.',
     images: ['/products-hero-composite.png'],
   },
   robots: {

@@ -21,11 +21,19 @@ export const metadata: Metadata = {
   // the home page a self-contained title instead of "X · Farm Support
   // Innovation", which would read as a duplicate brand mention.
   title: {
-    absolute:
-      'Farm Support Innovation: Smart Farm IoT for Africa',
+    // 104 characters before. Google renders about 600px of title,
+    // which is roughly 60, so everything from "Poultry" onward was
+    // cut, and a title that gets truncated is one Google is more
+    // likely to rewrite entirely. The five verticals are better
+    // served by the five pages that are actually about them.
+    absolute: 'Farm Support Innovation: Smart Farm IoT for Africa',
   },
+  // 299 characters before, against a snippet Google truncates near
+  // 160. Everything after "greenhouse climate control" was invisible,
+  // including the price positioning, which is the line most likely to
+  // earn the click.
   description:
-    'Smart farm IoT and AI-powered management for African farms. PENKEEP climate stations and FS Manager software for smart poultry farm management, greenhouse climate control, smart irrigation, cold chain monitoring and aquaculture. Nigeria-built, priced for smallholders. Formerly Farmspeak Technology.',
+    'IoT climate stations and farm software for poultry, greenhouse, irrigation, cold chain and aquaculture. Nigeria-built, priced for smallholders.',
   alternates: { canonical: 'https://www.fsinnovation.net' },
 };
 

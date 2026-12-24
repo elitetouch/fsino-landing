@@ -16,7 +16,10 @@ import {
  * https://farmspeak.net/rebrand — do not paraphrase without checking there.
  */
 export const metadata: Metadata = {
-  title: 'Farmspeak is now Farm Support Innovation',
+  // Absolute, because the template would have made this read
+  // "Farmspeak is now Farm Support Innovation · Farm Support
+  // Innovation", saying the new name twice in one search result.
+  title: { absolute: 'Farmspeak is now Farm Support Innovation' },
   description:
     "We have grown from a poultry-only tool into an operating system for African farmers. Same team, same hardware, five verticals, new name.",
   alternates: { canonical: 'https://www.fsinnovation.net/rebrand' },

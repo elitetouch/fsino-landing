@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "How we build",
   description:
-    "A workshop tour, sourcing standards, quality checks, and the farmers we build for. Every PENKEEP is hand-assembled in our Ogun workshop and field-tested before it ships.",
+    "Every PENKEEP is hand-assembled in our Ogun workshop and field-tested before it ships. A tour, our sourcing standards, and the quality checks.",
 };
 
 /**
