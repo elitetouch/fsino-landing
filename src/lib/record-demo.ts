@@ -156,6 +156,24 @@ const CHIP_LABEL: Partial<Record<FieldKind, string>> = {
   egg_weight: 'Egg weight',
   expense: 'Spent',
   produce_sale: 'Sold',
+  harvest: 'Harvested',
+};
+
+/**
+ * The vertical as the APP spells it.
+ *
+ * The page uses 'cold-chain' with a hyphen because that is what
+ * the URL says, and the app's own tables use 'cold_chain'. One
+ * character, and it is the whole difference between
+ * enabledKinds answering about a cold store and answering about
+ * a vertical it has never heard of.
+ */
+const APP_VERTICAL: Record<DemoVertical, string> = {
+  poultry: 'poultry',
+  aquaculture: 'aquaculture',
+  greenhouse: 'greenhouse',
+  irrigation: 'irrigation',
+  'cold-chain': 'cold_chain',
 };
 
 /** What this vertical calls itself, in a sentence. */
@@ -180,12 +198,36 @@ const REFUSAL_NOUN: Partial<Record<FieldKind, string>> = {
   culled: 'a cull',
   sold: 'a head of stock sold',
   lost: 'a missing head of stock',
+  harvest: 'a crop harvest',
+};
+
+/**
+ * Where the same words WOULD have landed.
+ *
+ * This used to be the words "a poultry farm", written into the
+ * sentence once, which was true for every kind the table held
+ * because every one of them was a poultry kind. A harvest broke
+ * that: refused on the poultry page, the old sentence read "a
+ * poultry farm does not record a crop harvest. On a poultry farm
+ * the same words would." It contradicted itself in nine words.
+ *
+ * Naming the home vertical per kind is also the more useful
+ * sentence. A visitor who sees where their words belong learns
+ * something about the product; a visitor told they belong
+ * somewhere they already are learns that the page is broken.
+ */
+const REFUSAL_HOME: Partial<Record<FieldKind, string>> = {
+  harvest: 'a greenhouse',
 };
 
 function refusalFor(vertical: DemoVertical, kind: FieldKind): string | null {
   const noun = REFUSAL_NOUN[kind];
   if (!noun) return null;
-  return `${capitalise(VERTICAL_NOUN[vertical])} does not record ${noun}, so it filed nothing. On a poultry farm the same words would.`;
+
+  const home = REFUSAL_HOME[kind] ?? 'a poultry farm';
+  const here = capitalise(VERTICAL_NOUN[vertical]);
+
+  return `${here} does not record ${noun}, so it filed nothing. On ${home} the same words would.`;
 }
 
 function capitalise(s: string): string {
@@ -247,7 +289,18 @@ const EMPTY: DemoReading = {
 
 function readFlockSentence(vertical: DemoVertical, text: string): DemoReading {
   const result = parseQuickRecord(text);
-  const allowed = enabledKinds(PREFS[vertical]);
+  /**
+   * THE VERTICAL IS PASSED, AND IT HAS TO BE.
+   *
+   * Without it enabledKinds treats the vertical as unknown and
+   * allows a harvest everywhere, so the poultry page answered
+   * "harvested 40 crates of tomatoes" with a tidy harvest chip.
+   * A visitor on the poultry page would have been shown the app
+   * recording a crop their farm does not grow, on the one page
+   * whose whole job is to prove the five verticals are genuinely
+   * set up differently.
+   */
+  const allowed = enabledKinds(PREFS[vertical], APP_VERTICAL[vertical]);
 
   const chips: DemoChip[] = [];
   const refused: string[] = [];
@@ -270,9 +323,27 @@ function readFlockSentence(vertical: DemoVertical, text: string): DemoReading {
     }
 
     const isMoney = field.kind === 'expense' || field.kind === 'produce_sale';
+    /**
+     * The crop belongs in the value, not in a note.
+     *
+     * "Harvested 40 crates" is the question, not the answer, and
+     * the chip is the only thing most visitors will read. Written
+     * as one phrase for the same reason the app and the server
+     * both write it that way: a grower checking the page against
+     * their own screen should see the same sentence.
+     */
+    const crop = typeof field.detail?.cropLabel === 'string'
+      ? field.detail.cropLabel.toLowerCase()
+      : null;
+    const measured = withUnit(field.value, field.unit);
+
     chips.push({
       label: CHIP_LABEL[field.kind] ?? field.kind,
-      value: isMoney ? formatNaira(field.value) : withUnit(field.value, field.unit),
+      value: isMoney
+        ? formatNaira(field.value)
+        : crop !== null && field.kind === 'harvest'
+          ? `${measured} of ${crop}`
+          : measured,
       note:
         field.conversionNote ??
         (field.amount !== undefined ? `for ${formatNaira(field.amount)}` : undefined),
@@ -452,10 +523,16 @@ export const DEMO_EXAMPLES: Record<DemoVertical, readonly string[]> = {
     'gave 3 bags of feed and spent 18k on diesel',
   ],
   greenhouse: [
+    // The picking first. It is what a grower runs the tunnel for,
+    // and until the reader understood crops these two pages could
+    // only show money and water, which is a thin case for a
+    // vertical whose whole point is what comes off the plants.
+    'harvested 40 crates of tomatoes',
+    'picked 12 baskets of cucumber and spent 12k on netting',
     'bought 3 bags of fertiliser for 45000',
-    'spent 12k on netting',
   ],
   irrigation: [
+    'harvested 30 bags of maize',
     'watered for 3 hours and spent 15k on diesel',
     'bought diesel for the pump for 15000',
   ],
