@@ -1,12 +1,19 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  CLEAR_MS,
   DEMO_CAPTION,
   DEMO_EXAMPLES,
+  HOLD_MS,
+  HOLD_MONEY_BONUS_MS,
+  TYPE_MS,
+  demoSchedule,
   formatNaira,
+  showsMoney,
   readSentence,
   readSpans,
   saveLabel,
+  sentenceOnScreen,
   type DemoVertical,
 } from '@/lib/record-demo';
 
@@ -302,6 +309,163 @@ describe('the marks never claim a word the reader did not act on', () => {
     for (const vertical of VERTICALS) {
       for (const input of ['', '   ', 'a'.repeat(4000), '🐔'.repeat(200), '\u202e\u200b']) {
         expect(() => readSpans(input, readSentence(vertical, input))).not.toThrow();
+      }
+    }
+  });
+});
+
+describe('the demo types itself', () => {
+  const VERTICALS: DemoVertical[] = [
+    'poultry',
+    'aquaculture',
+    'greenhouse',
+    'irrigation',
+    'cold-chain',
+  ];
+
+  it('types the next sentence one character at a time, in order', () => {
+    const { frames, endsAt } = demoSchedule(
+      'poultry',
+      '3 birds died',
+      'sold 200 birds for 1.8 million',
+    );
+
+    // The clear comes first, then the typing.
+    expect(frames[0].text).toBe('');
+
+    const typing = frames.slice(1);
+    expect(typing).toHaveLength('sold 200 birds for 1.8 million'.length);
+
+    // Every frame is the sentence one character longer than the last.
+    typing.forEach((frame, i) => {
+      expect(frame.text).toBe('sold 200 birds for 1.8 million'.slice(0, i + 1));
+    });
+
+    // Strictly increasing, or a later frame lands before an earlier
+    // one and the box types backwards.
+    for (let i = 1; i < frames.length; i += 1) {
+      expect(frames[i].at).toBeGreaterThan(frames[i - 1].at);
+    }
+
+    expect(frames[frames.length - 1].text).toBe('sold 200 birds for 1.8 million');
+    expect(endsAt).toBe(frames[frames.length - 1].at);
+  });
+
+  it('holds longer when the finished state puts money on screen', () => {
+    // The sentences differ only in whether a figure is left to read.
+    const money = demoSchedule('poultry', 'sold 200 birds for 1.8 million', 'x');
+    const plain = demoSchedule('poultry', '3 birds died', 'x');
+
+    expect(showsMoney('poultry', 'sold 200 birds for 1.8 million')).toBe(true);
+    expect(showsMoney('poultry', '3 birds died')).toBe(false);
+
+    expect(money.frames[0].at).toBe(HOLD_MS + HOLD_MONEY_BONUS_MS);
+    expect(plain.frames[0].at).toBe(HOLD_MS);
+    expect(money.frames[0].at).toBeGreaterThan(plain.frames[0].at);
+  });
+
+  it('starts typing only after the box has been cleared', () => {
+    const { frames } = demoSchedule('poultry', '3 birds died', 'hello');
+    const cleared = frames[0].at;
+    const firstKey = frames[1].at;
+
+    expect(firstKey).toBe(cleared + CLEAR_MS + TYPE_MS);
+  });
+
+  it('gets round every vertical in a time a visitor would actually wait', () => {
+    for (const vertical of VERTICALS) {
+      const examples = DEMO_EXAMPLES[vertical];
+      let total = 0;
+
+      for (let i = 0; i < examples.length; i += 1) {
+        const current = examples[i];
+        const next = examples[(i + 1) % examples.length];
+        total += demoSchedule(vertical, current, next).endsAt;
+      }
+
+      // A full cycle of three sentences. Long enough that each is
+      // readable, short enough that someone who scrolls to this
+      // section sees more than one of them. Both ends are asserted:
+      // a typo in a constant that made this 90 seconds would show up
+      // as a section that looks frozen.
+      expect(total).toBeGreaterThan(15_000);
+      expect(total).toBeLessThan(45_000);
+    }
+  });
+
+  it('never schedules a frame at or before zero', () => {
+    // A frame at 0 fires in the same tick as the first paint and the
+    // server-rendered sentence is gone before it is read.
+    for (const vertical of VERTICALS) {
+      const examples = DEMO_EXAMPLES[vertical];
+      for (let i = 0; i < examples.length; i += 1) {
+        const { frames } = demoSchedule(
+          vertical,
+          examples[i],
+          examples[(i + 1) % examples.length],
+        );
+        for (const frame of frames) {
+          expect(frame.at).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it('types every shipped example to completion', () => {
+    // The loop advances on the last frame, so a sentence whose final
+    // frame is short of the full text would loop on a truncated one
+    // forever.
+    for (const vertical of VERTICALS) {
+      const examples = DEMO_EXAMPLES[vertical];
+      for (let i = 0; i < examples.length; i += 1) {
+        const next = examples[(i + 1) % examples.length];
+        const { frames } = demoSchedule(vertical, examples[i], next);
+        expect(frames[frames.length - 1].text).toBe(next);
+      }
+    }
+  });
+});
+
+describe('which sentence the box is showing', () => {
+  const A = '3 birds died';
+  const B = 'sold 200 birds for 1.8 million';
+
+  it('names the sentence being typed, not the one that finished', () => {
+    // THE ONE THAT CAUGHT THE PILL BUG. Mid-type the box holds a
+    // prefix of B, and answering A lit the previous sentence's pill
+    // for the whole of the next sentence.
+    expect(sentenceOnScreen('sold 200 bi', A, B)).toBe(B);
+    expect(sentenceOnScreen('s', A, B)).toBe(B);
+  });
+
+  it('names the finished sentence while it is being held', () => {
+    expect(sentenceOnScreen(A, A, B)).toBe(A);
+    expect(sentenceOnScreen(B, A, B)).toBe(B);
+  });
+
+  it('names the sentence about to be typed while the box is empty', () => {
+    expect(sentenceOnScreen('', A, B)).toBe(B);
+  });
+
+  it('leaves a visitor\u2019s own words alone', () => {
+    // Once someone types their own farm in, completing it to a demo
+    // sentence would throw their words away.
+    expect(sentenceOnScreen('9 fish died in pond 4', A, B)).toBe('9 fish died in pond 4');
+  });
+
+  it('completes every shipped example from any prefix of it', () => {
+    for (const vertical of ['poultry', 'aquaculture', 'greenhouse', 'irrigation', 'cold-chain'] as const) {
+      const examples = DEMO_EXAMPLES[vertical];
+      for (let i = 0; i < examples.length; i += 1) {
+        const current = examples[i];
+        const next = examples[(i + 1) % examples.length];
+        for (let n = 0; n <= next.length; n += 1) {
+          const answer = sentenceOnScreen(next.slice(0, n), current, next);
+          // Either the sentence being typed, or the one being held
+          // where the prefix is still ambiguous between them. Never
+          // a fragment, which is what a visitor would inherit.
+          expect([current, next]).toContain(answer);
+        }
       }
     }
   });
