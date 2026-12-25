@@ -479,3 +479,95 @@ export const DEMO_CAPTION: Record<DemoVertical, string> = {
   'cold-chain':
     'A different reader, for stock going through a door. Quantity, unit, and which room.',
 };
+
+/* ------------------------------------------------------------------ *
+ * The demo types itself
+ * ------------------------------------------------------------------ */
+
+/**
+ * Why the section types on its own.
+ *
+ * A visitor who does not type sees a box with a sentence already in
+ * it and has no reason to believe the sentence was read rather than
+ * drawn. Watching the words go green one at a time is the whole
+ * argument, and it has to happen without being asked for, because
+ * most visitors will never click anything.
+ *
+ * The timings match the demo already running on the farm app's own
+ * marketing page, so the two feel like one product rather than two
+ * teams. They were measured there against what there is to read, not
+ * picked as round numbers.
+ */
+export const TYPE_MS = 45;
+export const HOLD_MS = 4_200;
+export const HOLD_MONEY_BONUS_MS = 1_600;
+export const CLEAR_MS = 500;
+
+export type DemoFrame = { readonly at: number; readonly text: string };
+
+/**
+ * Does the finished state of this sentence put money on screen?
+ *
+ * A money sentence leaves a figure to read, so it holds longer. Asked
+ * of the reader rather than hard-coded per example, so adding a
+ * sentence to DEMO_EXAMPLES cannot give it the wrong reading time.
+ */
+export function showsMoney(vertical: DemoVertical, text: string): boolean {
+  // The figure lands in the value for a cost ("\u20a618,000") and in the
+  // note for a sale ("200" / "for \u20a61,800,000"), so both are read.
+  // Checking only the value made every sale sentence, which is the
+  // one a visitor most wants to finish reading, the one that cleared
+  // soonest.
+  return readSentence(vertical, text).chips.some(
+    (chip) =>
+      chip.value.includes('\u20a6') || (chip.note?.includes('\u20a6') ?? false),
+  );
+}
+
+/**
+ * One turn of the loop: hold on what is finished, clear it, then type
+ * the next sentence a character at a time.
+ *
+ * Hold first, type second, which is the opposite of the obvious
+ * order and the reason the server-rendered page is worth looking at:
+ * the first thing painted is a finished reading, with real chips, so
+ * the section says what it is before a single timer has fired and
+ * says the same thing to a crawler and to a phone that never ran the
+ * script.
+ */
+export function demoSchedule(
+  vertical: DemoVertical,
+  current: string,
+  next: string,
+): { frames: readonly DemoFrame[]; endsAt: number } {
+  const hold = HOLD_MS + (showsMoney(vertical, current) ? HOLD_MONEY_BONUS_MS : 0);
+  const frames: DemoFrame[] = [{ at: hold, text: '' }];
+
+  const startTyping = hold + CLEAR_MS;
+  for (let i = 1; i <= next.length; i += 1) {
+    frames.push({ at: startTyping + i * TYPE_MS, text: next.slice(0, i) });
+  }
+
+  return { frames, endsAt: startTyping + next.length * TYPE_MS };
+}
+
+/**
+ * Which of the two sentences the box is showing right now.
+ *
+ * During the hold it is the one that finished; during the typing it
+ * is the one being typed, of which the box holds a prefix. Two
+ * places need this answer and they must not disagree: the pill that
+ * lights up under the box, and the handover that completes the
+ * sentence when a visitor takes the box over. Asking the text
+ * rather than tracking a phase keeps them the same answer.
+ */
+export function sentenceOnScreen(
+  text: string,
+  current: string,
+  next: string,
+): string {
+  if (text === current || text === next) return text;
+  if (next.startsWith(text)) return next;
+  if (current.startsWith(text)) return current;
+  return text;
+}

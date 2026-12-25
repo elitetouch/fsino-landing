@@ -38,3 +38,30 @@ body {
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/*
+  The caret in the record demo.
+
+  Not animate-pulse, which is a two second opacity glow and reads as
+  a loading shimmer. A text cursor blinks: hard on, hard off, about
+  once a second, which is what the platforms do and what makes the
+  box read as something being typed into rather than something
+  waiting on a network.
+
+  step-end rather than a fade, for the same reason.
+*/
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret-blink {
+  animation: caret-blink 1.06s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret-blink {
+    animation: none;
+  }
+}
