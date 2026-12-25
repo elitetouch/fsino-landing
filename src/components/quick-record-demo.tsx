@@ -516,12 +516,16 @@ const POINTS: Record<DemoVertical, ReadonlyArray<{ title: string; body: string }
       body: 'Fertiliser, netting, labour, diesel. One sentence and it is in the ledger against this house.',
     },
     {
+      title: 'What came off the plants',
+      body: 'Crates, baskets, bags, kilos. It reads the crop as well as the number, so tomatoes and cucumbers are counted apart rather than added together.',
+    },
+    {
       title: 'Nigerian English, Nigerian money',
       body: 'Pidgin is fine. 12k, twelve thousand and \u20a612,000 all mean the same thing.',
     },
     {
       title: 'It tells you when it does not know',
-      body: 'The reader handles money and sales today and does not yet know crop names. Where it cannot read something it says so rather than filing it under the wrong heading.',
+      body: 'It reads crops, money and sales. Where a word is new to it, it says so rather than filing it under the wrong heading.',
     },
     {
       title: 'No signal, no problem',
@@ -534,12 +538,16 @@ const POINTS: Record<DemoVertical, ReadonlyArray<{ title: string; body: string }
       body: 'Hours run, diesel bought, pipes replaced. One sentence into the ledger for this field.',
     },
     {
+      title: 'And what the field gave back',
+      body: 'Bags, baskets, kilos. The harvest goes in the same sentence as the diesel, against this field.',
+    },
+    {
       title: 'Nigerian English, Nigerian money',
       body: 'Pidgin is fine. 15k, fifteen thousand and \u20a615,000 all mean the same thing.',
     },
     {
       title: 'It tells you when it does not know',
-      body: 'The reader handles water and money today and does not yet know crop names. Where it cannot read something it says so rather than guessing.',
+      body: 'It reads crops, water and money. Where a word is new to it, it says so rather than guessing.',
     },
     {
       title: 'No signal, no problem',

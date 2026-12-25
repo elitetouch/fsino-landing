@@ -104,46 +104,98 @@ describe('the examples earn their place', () => {
   });
 });
 
-describe('the greenhouse page does not invent an egg harvest', () => {
-  // THE ONE THAT MATTERS.
+describe('the greenhouse page reads a crop as a crop', () => {
+  // WHAT THIS USED TO ASSERT, and why it changed.
   //
-  // The shipped parser reads any crate as a crate of eggs and
-  // multiplies by thirty, without consulting the noun. "harvested 40
-  // crates of tomatoes" comes back as 1,200 eggs. That is a real
-  // defect in the app and it is reported as one; what must not happen
-  // is a marketing page repeating it to a grower.
-  const CROP_SENTENCES = [
-    'harvested 40 crates of tomatoes',
-    'picked 40 crates of tomatoes',
-    'harvested 12 crates of pepper today',
+  // The shipped parser read any crate as a crate of eggs and
+  // multiplied by thirty without consulting the noun, so
+  // "harvested 40 crates of tomatoes" came back as 1,200 eggs.
+  // While that was true, the only honest thing a marketing page
+  // could do was refuse the sentence, and this block asserted the
+  // refusal so the page could never repeat the app's defect to a
+  // grower.
+  //
+  // The app has been fixed. The page now does the better thing it
+  // was waiting for: it reads the picking. The old assertion is
+  // gone rather than loosened, because "refused" is no longer the
+  // behaviour anyone wants to pin.
+  const CROP_SENTENCES: ReadonlyArray<readonly [string, number, string]> = [
+    ['harvested 40 crates of tomatoes', 40, 'tomato'],
+    ['picked 40 crates of tomatoes', 40, 'tomato'],
+    ['picked 12 baskets of cucumber', 12, 'cucumber'],
   ];
 
-  for (const sentence of CROP_SENTENCES) {
-    it(`"${sentence}" is refused, not answered with eggs`, () => {
+  for (const [sentence, quantity, crop] of CROP_SENTENCES) {
+    it(`"${sentence}" is read as a harvest of ${crop}`, () => {
       const r = readSentence('greenhouse', sentence);
 
+      // Not an egg in sight, which is the original point of this block.
       expect(r.chips.find((c) => c.label === 'Eggs')).toBeUndefined();
       expect(r.chips.some((c) => c.value.includes('egg'))).toBe(false);
+      expect(r.refused).toHaveLength(0);
 
-      // Refused with a reason the visitor can read, not silently
-      // dropped. Silence would look like the reader failed.
-      expect(r.refused.length).toBeGreaterThan(0);
-      expect(r.refused[0]).toContain('egg harvest');
-
-      // Worded for a visitor, not lifted from the app's settings
-      // screen: someone reading a marketing page has never seen
-      // "Daily record settings" and has nothing to turn on.
-      expect(r.refused[0]).toContain('greenhouse');
-      expect(r.refused[0]).not.toContain('Daily record settings');
+      const chip = r.chips.find((c) => c.label === 'Harvested');
+      expect(chip).toBeDefined();
+      // The crop reads in the chip itself. "Harvested 40 crates" is
+      // the question, not the answer, and the chip is the only
+      // thing most visitors read.
+      expect(chip!.value).toContain(String(quantity));
+      expect(chip!.value).toContain(crop);
     });
   }
 
-  it('still answers the same sentence with eggs on the poultry page', () => {
-    // Proving the guard is the vertical's settings and not a blanket
-    // ban: a layer farm saying "12 crates" does mean eggs.
+  it('does not multiply a crate of tomatoes by thirty', () => {
+    // The old answer, pinned so it cannot come back by another route.
+    const r = readSentence('greenhouse', 'harvested 40 crates of tomatoes');
+
+    expect(r.chips.some((c) => c.value.includes('1,200'))).toBe(false);
+    expect(r.chips.some((c) => c.value.includes('1200'))).toBe(false);
+  });
+
+  it('still answers the same crates with eggs on the poultry page', () => {
+    // Proving the guard is the noun and not a blanket ban on
+    // crates: a layer farm saying "12 crates" does mean eggs.
     const r = readSentence('poultry', 'collected 12 crates');
 
     expect(r.chips.find((c) => c.label === 'Eggs')?.value).toBe('360 eggs');
+    expect(r.refused).toHaveLength(0);
+  });
+
+  it('refuses a crop harvest on the poultry page', () => {
+    /**
+     * THE BUG THIS PINS, which this page had.
+     *
+     * enabledKinds was called without the vertical, so it treated
+     * the vertical as unknown and allowed a harvest everywhere.
+     * The poultry page answered "harvested 40 crates of tomatoes"
+     * with a tidy harvest chip: a visitor shown the app recording
+     * a crop their farm does not grow, on the one page whose job
+     * is to prove the verticals are genuinely set up differently.
+     */
+    const r = readSentence('poultry', 'harvested 40 crates of tomatoes');
+
+    expect(r.chips.find((c) => c.label === 'Harvested')).toBeUndefined();
+    expect(r.refused.length).toBeGreaterThan(0);
+    // Worded for a visitor, not lifted from the app's settings
+    // screen: someone reading a marketing page has never seen
+    // "Daily record settings" and has nothing to turn on.
+    expect(r.refused[0]).not.toContain('Daily record settings');
+  });
+
+  it('reads a harvest on the irrigation page too', () => {
+    const r = readSentence('irrigation', 'harvested 30 bags of maize');
+
+    expect(r.chips.find((c) => c.label === 'Harvested')?.value).toContain('maize');
+    expect(r.refused).toHaveLength(0);
+  });
+
+  it('reads a picking and a cost from one sentence', () => {
+    // The sentence the greenhouse page now opens with. Both halves
+    // have to land, or the example teaches the wrong lesson.
+    const r = readSentence('greenhouse', 'picked 12 baskets of cucumber and spent 12k on netting');
+
+    expect(r.chips.find((c) => c.label === 'Harvested')?.value).toContain('cucumber');
+    expect(r.chips.find((c) => c.label === 'Spent')?.value).toBe('\u20a612,000');
     expect(r.refused).toHaveLength(0);
   });
 });
