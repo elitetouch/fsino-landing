@@ -79,6 +79,22 @@ describe('the examples earn their place', () => {
     expect(eggs?.note).toContain('12 crates');
   });
 
+  it('greenhouse leads with the sentence a form cannot answer', () => {
+    const r = readSentence('greenhouse', DEMO_EXAMPLES.greenhouse[0]);
+
+    // Same bar the poultry lead has to clear. One harvest chip
+    // demonstrates nothing a dropdown could not do; two crops kept
+    // apart in one sentence is the whole argument for typing.
+    const picked = r.chips.filter((c) => c.label === 'Harvested');
+    expect(picked).toHaveLength(2);
+    expect(picked.some((c) => c.value.includes('tomato'))).toBe(true);
+    expect(picked.some((c) => c.value.includes('cucumber'))).toBe(true);
+
+    // And nothing of what the visitor typed is left unread.
+    expect(r.unread).toBe('');
+    expect(r.refused).toHaveLength(0);
+  });
+
   it('reads money said the way people say it', () => {
     const r = readSentence('poultry', 'sold 200 birds for 1.8 million');
     const sold = r.chips.find((c) => c.label === 'Sold');
@@ -197,6 +213,76 @@ describe('the greenhouse page reads a crop as a crop', () => {
     expect(r.chips.find((c) => c.label === 'Harvested')?.value).toContain('cucumber');
     expect(r.chips.find((c) => c.label === 'Spent')?.value).toBe('\u20a612,000');
     expect(r.refused).toHaveLength(0);
+  });
+});
+
+describe('what the second sync brought the page', () => {
+  // The vendored reader is the app's reader, so a fix in the app
+  // reaches the page only when someone syncs it. Between the two
+  // syncs the page shipped a demo that was already wrong in the
+  // app's own terms. These pin what arrived, so a later sync that
+  // drops any of it fails here rather than on the live site.
+
+  it('no longer sells twelve birds off a greenhouse', () => {
+    // The worst of the three. A crop was not a saleable item, so
+    // the clause fell through to the bird-sale kind: a greenhouse
+    // recorded twelve head of livestock leaving a farm that keeps
+    // no animals, and the sixty thousand naira vanished, because
+    // that kind has no money field to put it in.
+    const r = readSentence('greenhouse', 'sold 12 baskets of pepper for 60000');
+
+    expect(r.chips.some((c) => c.label === 'Sold')).toBe(true);
+    // The money is the part that was being dropped on the floor.
+    expect(r.chips.some((c) => c.value.includes('60,000'))).toBe(true);
+    expect(r.refused).toHaveLength(0);
+  });
+
+  it('reads two crops in one sentence as two pickings', () => {
+    // The reader filed one harvest per sentence, so the cucumber
+    // in this sentence went to "Not filed" and a visitor watched
+    // the page lose half of what they typed.
+    const r = readSentence(
+      'greenhouse',
+      'harvested 40 crates of tomatoes and picked 12 baskets of cucumber',
+    );
+
+    const picked = r.chips.filter((c) => c.label === 'Harvested');
+    expect(picked).toHaveLength(2);
+    expect(picked.some((c) => c.value.includes('tomato'))).toBe(true);
+    expect(picked.some((c) => c.value.includes('cucumber'))).toBe(true);
+    expect(r.unread).toBe('');
+  });
+
+  it('knows the words a grower actually uses', () => {
+    // A thin crop list is worse than no crop list. An unknown crop
+    // word does not fail quietly, it gets claimed by whichever
+    // poultry rule matches the container: garden egg came back as
+    // three eggs, and pepper as three hundred and sixty.
+    for (const [sentence, crop] of [
+      ['harvested 3 baskets of garden egg', 'garden egg'],
+      ['picked 12 baskets of pepper', 'pepper'],
+    ] as const) {
+      const chip = readSentence('greenhouse', sentence).chips
+        .find((c) => c.label === 'Harvested');
+
+      expect(chip, sentence).toBeDefined();
+      expect(chip!.value).toContain(crop);
+      expect(chip!.value).not.toContain('egg' + 's');
+    }
+  });
+
+  it('still refuses every one of these on the poultry page', () => {
+    // The vertical gate has to hold for the new words too, or the
+    // page quietly starts recording crops on a poultry farm again.
+    for (const sentence of [
+      'picked 12 baskets of pepper',
+      'harvested 3 baskets of garden egg',
+    ]) {
+      const r = readSentence('poultry', sentence);
+
+      expect(r.chips.some((c) => c.label === 'Harvested'), sentence).toBe(false);
+      expect(r.refused.length, sentence).toBeGreaterThan(0);
+    }
   });
 });
 

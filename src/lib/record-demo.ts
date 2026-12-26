@@ -527,8 +527,12 @@ export const DEMO_EXAMPLES: Record<DemoVertical, readonly string[]> = {
     // and until the reader understood crops these two pages could
     // only show money and water, which is a thin case for a
     // vertical whose whole point is what comes off the plants.
-    'harvested 40 crates of tomatoes',
-    'picked 12 baskets of cucumber and spent 12k on netting',
+    // Two crops in one sentence, which is the sentence a form
+    // cannot answer: a visitor sees the reader keep tomatoes and
+    // cucumbers apart instead of adding two different things into
+    // one number. The second sync is what made it possible.
+    'harvested 40 crates of tomatoes and picked 12 baskets of cucumber',
+    'sold 40 crates of tomatoes for 120000',
     'bought 3 bags of fertiliser for 45000',
   ],
   irrigation: [
